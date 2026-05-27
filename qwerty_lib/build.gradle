@@ -9,9 +9,9 @@ project.ext {
 
     majorVersionNum = 0
     minorVersionNum = 0
-    patchVersionNum = 2
+    patchVersionNum = 3
 
-    versionCode = 2
+    versionCode = 3
 
     versionName = majorVersionNum + "." + minorVersionNum + "." + patchVersionNum
 }
@@ -49,10 +49,24 @@ dependencies {
     androidTestImplementation libs.androidx.espresso.core
     androidTestImplementation libs.androidx.junit
 
-    if (true) {
-        implementation 'com.github.aakumykov.cloud_authenticator:cloud_authenticator:0.0.12-alpha'
-    } else {
+    def keystorePropertiesFileName = "../local.properties"
+    def keystoreProperties = new Properties()
+    keystoreProperties.load(new FileInputStream(file(keystorePropertiesFileName)))
+
+    def isWriterKey = 'is_writer'
+
+    print("isWriterKey:")
+    println(isWriterKey)
+
+    def isWriter = keystoreProperties[isWriterKey]
+
+    print("isWriter:")
+    println(isWriter)
+
+    if (null == isWriter || false == isWriter) {
         implementation 'com.github.aakumykov.cloud_reader_2:cloud_reader:5.0.0-alpha'
+    } else {
+        implementation 'com.github.aakumykov.cloud_authenticator:cloud_authenticator:0.0.12-alpha'
     }
 }
 
